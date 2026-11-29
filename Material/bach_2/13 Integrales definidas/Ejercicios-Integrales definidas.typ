@@ -442,18 +442,27 @@
         ]
       ],
       [
-        #subquestion()[Área comprendida entre $y = |sin(x)|$ y el eje $x$ en $[0, 2π]$.]
-        // #solution[
-        //   Teniendo en cuenta que
+        #subquestion()[Área comprendida entre $y = |"sen"(x)|$ y el eje $x$ en $[0, 2π]$.]
+        #solution[
+          $
+            display(
+              f(x) = |"sen"(x)| = cases(
+                reverse: #false, delim: "{", gap: #1em,
+                && "sen"(x) & "si" & x in [0, pi),
+                & - & "sen"(x) & "si" & x in [pi, 2 pi],
+              )
+            )
+          $
 
-
-        //   $display(
-        //     A = ∫_0^(2π) |"sen"(x)| dif x =
-        //     2∫_0^π "sen"(x) dif x =
-        //     2[-cos(x)]_0^π =
-        //     #result[$4$]
-        //   )$
-        // ]
+          $display(
+            A = ∫_0^(2π) |"sen"(x)| dif x =
+            ∫_0^π "sen"(x) dif x + ∫_pi^(2 pi) -"sen"(x) dif x =
+            [-cos(x)]_0^pi + [cos(x)]_pi^(2pi) =\
+            [-cos(pi) - (-cos(0))] +[cos(2pi)- cos(pi)] = \
+            -cos(pi) + cos(0) +cos(2pi) - cos(pi)] = -(-1) + 1 + 1 - (-1) =
+            #result[$4$]
+          )$
+        ]
       ],
       [
         #subquestion()[Región limitada por $y = x^2$, $y = 4$ y el eje $y$.]
