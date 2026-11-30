@@ -466,49 +466,66 @@
       ],
       [
         #subquestion()[Región limitada por $y = x^2$, $y = 4$ y el eje $y$.]
-        // #solution(color: red)[
-        //   Para $x in [0,2]$, se cumple $x^2<=4$:
+        #solution[
+          Calculamos los puntos de corte entre $y = x^2$ e $y=4$.
 
-        //   $display(
-        //     A = ∫_0^2 (4-x^2) dif x =
-        //     [4x-x^3/3]_0^2 =
-        //     #result[$display(16/3)$]
-        //   )$
-        // ]
+          $display(x^2 = 4 => x = plus.minus 2)$
+          Suponemos que el valor requerido es $x=+2$, aunque si tomáramos $x=-2$ nos saldría un valor similar, por la simetría del ejercicio.
+
+          Los límites de integración son 0 y 2.
+
+          Para $x in [0,2]$, se cumple $x^2<=4$:
+
+          $display(
+            A = ∫_0^2 (4-x^2) dif x =
+            [4x-x^3/3]_0^2 =
+            #result[$display(16/3)$]
+          )$
+        ]
       ],
     )
   ],
   [
     #question()[Calcula los siguientes áreas:]
     #subquestion()[Área entre la curva $f(x) = x^2$, su perpendicular en $x=2$ y el eje de abscisas.]
-    // #solution(color: red)[
-    //   La tangente en $x=2$ es $y=4x-4$, así que la perpendicular tiene pendiente $-1/4$:
+    #solution[
+      Para calcular la perpendicular, necesitamos primero la pendiente en $x=2$.
 
-    //   $y-4=-1/4(x-2) => y=9/2-x/4$
+      $display(y'=2x)$, luego la pendiente en $x=2$ es $4$.
 
-    //   Esta recta corta al eje $x$ en $x=18$. El área limitada por la parábola, la recta y el eje es:
+      Si la pendiente de la tangente en $x=2$ es $4$,  la perpendicular tiene que ser $-1/4$:
 
-    //   $display(
-    //     A = ∫_0^2 x^2 dif x +
-    //     ∫_2^18 (9/2-x/4) dif x =
-    //     [x^3/3]_0^2 +
-    //     [9x/2-x^2/8]_2^18 =
-    //     #result[$display(104/3)$]
-    //   )$
-    // ]
+      Calculamos la recta perpendicular:
+
+      $y-4=-1/4(x-2) => y=9/2-x/4$
+
+      Esta recta corta al eje $x$ en $x=18$. El área limitada por la parábola, la recta y el eje es:
+
+      $display(
+        A = ∫_0^2 x^2 dif x +
+        ∫_2^18 (9/2-x/4) dif x =
+        [x^3/3]_0^2 +
+        [9x/2-x^2/8]_2^18 =
+        #result[$display(104/3)$]
+      )$
+    ]
   ],
   [
     #subquestion()[Área entre la curva $f(x) = x^2$, su tangente en $x=2$ y el eje de abscisas.]
-    // #solution(color: red)[
-    //   La tangente en $x=2$ es $y=4x-4$ y corta al eje $x$ en $x=1$. El área encerrada es:
+    #solution[
+      La pendiente calculada en el apartado anterior, es $2$, calculamos la recta tangete:
 
-    //   $display(
-    //     A = ∫_0^1 x^2 dif x +
-    //     ∫_1^2 (x^2-(4x-4)) dif x =
-    //     1/3 + 1/3 =
-    //     #result[$display(2/3)$]
-    //   )$
-    // ]
+      $y - 4 = 2(x-2) => y = 4x - 4$
+
+      La tangente en $x=2$ es $y=4x-4$ y corta al eje $x$ en $x=1$. El área encerrada es:
+
+      $display(
+        A = ∫_0^1 x^2 dif x +
+        ∫_1^2 (x^2-(4x-4)) dif x =
+        1/3 + 1/3 =
+        #result[$display(2/3)$]
+      )$
+    ]
   ],
   [
     #question()[Calcula el volumen generado por las siguientes funciones al girar sobre el eje x:]
