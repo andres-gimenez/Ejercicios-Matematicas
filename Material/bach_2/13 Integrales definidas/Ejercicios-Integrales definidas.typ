@@ -582,7 +582,7 @@
         A = ∫_1^e ln(x) dif x =
         [x ln(x)-x]_1^e =
         (e ln(e)-e)-(1 ln(1)-1) =
-        #result[$2$]
+        #result[$1$]
       )$
     ]
   ],
@@ -591,61 +591,61 @@
 
       Dada $f(x)=|x^2-6x+5|$, calcula el área delimitada por la gráfica de $f$, el eje $x$ y las rectas $x=3$ y $x=6$.
     ]
-    // #solution(color: red)[
-    //   $x^2-6x+5=(x-1)(x-5)$, así que cambia de signo en $x=5$:
-    //   es negativa en $(3,5)$ y positiva en $(5,6)$.
+    #solution()[
+      $x^2-6x+5=(x-1)(x-5)$, así que cambia de signo en $x=5$:
+      es negativa en $(3,5)$ y positiva en $(5,6)$.
 
-    //   $display(
-    //     A = ∫_3^5 -(x^2-6x+5) dif x +
-    //     ∫_5^6 (x^2-6x+5) dif x =
-    //     16/3 + 7/3 =
-    //     #result[$display(23/3)$]
-    //   )$
-    // ]
+      $display(
+        A = ∫_3^5 -(x^2-6x+5) dif x +
+        ∫_5^6 (x^2-6x+5) dif x =
+        16/3 + 7/3 =
+        #result[$display(23/3)$]
+      )$
+    ]
   ],
   [
     #question()[*PAU Madrid 2024 - extraordinaria - pregunta B2*
 
       Sean $f(x)=x^3-3x$ y $g(x)=x(x-3)$. Calcula el área de la región acotada entre sus gráficas.
     ]
-    // #solution(color: red)[
-    //   $display(f(x)-g(x)=x^3-3x-(x^2-3x)=x^2(x-1))$
+    #solution[
+      $display(f(x)-g(x)=x^3-3x-(x^2-3x)=x^2(x-1))$
 
-    //   Las curvas se cortan en $x=0$ y $x=1$. En $[0,1]$, $f-g<=0$, luego:
+      Las curvas se cortan en $x=0$ y $x=1$. En $[0,1]$, $f-g<=0$, luego:
 
-    //   $display(
-    //     A = ∫_0^1 -(x^3-x^2) dif x =
-    //     [-x^4/4+x^3/3]_0^1 =
-    //     #result[$display(1/12)$]
-    //   )$
-    // ]
+      $display(
+        A = ∫_0^1 -(x^3-x^2) dif x =
+        [-x^4/4+x^3/3]_0^1 =
+        #result[$display(1/12)$]
+      )$
+    ]
   ],
   [
     #question()[*PAU Madrid 2023 - extraordinaria, pregunta B2*
 
       Sean $f(x)=2+2x-2x^2$ y $g(x)=2-6x+4x^2+2x^3$. Calcula el área delimitada por ambas curvas y las rectas $x=0$ y $x=2$.
     ]
-    // #solution(color: red)[
-    //   $display(
-    //     f(x)-g(x)=
-    //     8x-6x^2-2x^3=
-    //     -2x(x+4)(x-1)
-    //   )$
+    #solution[
+      $display(
+        f(x)-g(x)=
+        8x-6x^2-2x^3=
+        -2x(x+4)(x-1)
+      )$
 
-    //   Por tanto, cambia de signo en $x=1$ dentro de $[0,2]$:
+      Por tanto, cambia de signo en $x=1$ dentro de $[0,2]$:
 
-    //   $display(
-    //     A = ∫_0^1 (8x-6x^2-2x^3) dif x +
-    //     ∫_1^2 -(8x-6x^2-2x^3) dif x =
-    //     [4x^2-2x^3-x^4/2]_0^1 +
-    //     [-4x^2+2x^3+x^4/2]_1^2
-    //   )$
+      $display(
+        A = ∫_0^1 (8x-6x^2-2x^3) dif x +
+        ∫_1^2 -(8x-6x^2-2x^3) dif x =
+        [4x^2-2x^3-x^4/2]_0^1 +
+        [-4x^2+2x^3+x^4/2]_1^2
+      )$
 
-    //   $display(
-    //     = 3/2 + (19/2) =
-    //     #result[$11$]
-    //   )$
-    // ]
+      $display(
+        = 3/2 + (19/2) =
+        #result[$11$]
+      )$
+    ]
   ],
   [
     #question()[*PAU Madrid 2025 - extraordinaria, pregunta B2*
