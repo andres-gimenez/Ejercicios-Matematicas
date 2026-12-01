@@ -41,12 +41,79 @@
       Calcula:
     ]
     #questions-columns(
-      [#subquestion()[$display(A + B =)$]],
-      [#subquestion()[$display(2A - 3B =)$]],
-      [#subquestion()[$display(A dot B =)$]],
-      [#subquestion()[$display(B dot A =)$]],
-      [#subquestion()[$display(A^t + B^t =)$]],
-      [#subquestion()[$display((A + B)^t =)$]],
+      [#subquestion()[$display(A + B =)$]
+        #solution()[
+
+          $display(
+            A + B
+            = mat(2, -&1; 3, &4) + mat(&1, 5; -&2, 0)
+            = mat(2 + 1, -1 + 5; 3 + (-2), 4 + 0)
+            = mat(3, 4; 1, 4)
+          )$
+        ]
+      ],
+      [#subquestion()[$display(2A - 3B =)$]
+        #solution()[
+          $display(
+            2A - 3B =
+            2 mat(2, -&1; 3, &4) - 3 mat(&1, 5; -&2, 0) =
+            mat(4, -&2; 6, &8) - mat(&3, 15; -&6, 0) =
+            = mat(4 - 3, -2 - 15; 6 - (-6), 8 - 0)
+            = mat(1, -17; 12, 8)
+          )$
+        ]
+      ],
+      [#subquestion()[$display(A dot B =)$]
+        #solution()[
+          $display(
+            A dot B =
+            mat(2, -&1; 3, &4) dot mat(&1, 5; -&2, 0)
+            = mat(
+              2 dot 1 + (-1) dot (-2),
+              2 dot 5 + (-1) dot 0;
+              3 dot 1 + 4 dot (-2),
+              3 dot 5 + 4 dot 0
+            )
+            = mat(4, 10; -5, 15)
+          )$.
+        ]
+      ],
+      [#subquestion()[$display(B dot A =)$]
+        #solution()[
+          $display(
+            B dot A
+            mat(&1, 5; -&2, 0) dot mat(2, -&1; 3, &4)
+            = mat(
+              1 dot 2 + 5 dot 3,
+              1 dot (-1) + 5 dot 4;
+              (-2) dot 2 + 0 dot 3,
+              (-2) dot (-1) + 0 dot 4
+            )
+            = mat(17, 19; -4, 2)
+          )$.
+        ]
+      ],
+      [#subquestion()[$display(A^t + B^t =)$]
+        #solution()[
+          $display(
+            A^t + B^t
+            = mat(2, 3; -1, 4) + mat(1, -2; 5, 0)
+            = mat(2 + 1, 3 + (-2); -1 + 5, 4 + 0)
+            = mat(3, 1; 4, 4)
+          )$
+        ]
+      ],
+      [#subquestion()[$display((A + B)^t =)$]
+        #solution()[
+          $display(
+            (A + B)^t =
+            (mat(2, -&1; 3, &4) + mat(&1, 5; -&2, 0))^t =
+            (mat(2, -&1; 3, &4) + mat(&1, 5; -&2, 0))^t =
+            mat(3, 4; 1, 4)^t =
+            mat(3, 1; 4, 4)
+          )$.
+        ]
+      ],
     )
   ],
   [
