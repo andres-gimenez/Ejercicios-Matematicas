@@ -123,9 +123,59 @@
       Calcula:
     ]
     #questions-columns(
-      [#subquestion()[$display(A dot B =)$]],
-      [#subquestion()[¿Existe $display(B dot A)$?]],
-      [#subquestion()[¿Existe $display(A dot B^t)$?]],
+      [#subquestion()[$display(A dot B =)$]
+        #solution()[
+          Como $A$ es $2 times 3$ y $B$ es $3 times 2$, el producto existe y es $2 times 2$.
+
+          $display(
+            A dot B
+            = mat(&1, 0, &2; -&1, 3, &1) dot mat(2, &1; 0, -&1; 1, &4)
+            = mat(
+              1 dot 2 + 0 dot 0 + 2 dot 1,
+              1 dot 1 + 0 dot (-1) + 2 dot 4;
+              (-1) dot 2 + 3 dot 0 + 1 dot 1,
+              (-1) dot 1 + 3 dot (-1) + 1 dot 4
+            )
+            = mat(4, 9; -1, 0)
+          )$
+        ]
+      ],
+      [#subquestion()[¿Existe $display(B dot A)$?]
+        #solution()[
+          Sí existe. $B$ es $3 times 2$ y $A$ es $2 times 3$, por lo que el número de columnas de $B$ coincide con el número de filas de $A$.
+          El resultado tiene dimensión $3 times 3$:
+
+          $display(
+            B dot A =
+            mat(2, &1; 0, -&1; 1, &4) dot mat(&1, 0, &2; -&1, 3, &1)
+            = mat(
+              2 dot 1 + 1 dot (-1),
+              2 dot 0 + 1 dot 3,
+              2 dot 2 + 1 dot 1;
+              0 dot 1 + (-1) dot (-1),
+              0 dot 0 + (-1) dot 3,
+              0 dot 2 + (-1) dot 1;
+              1 dot 1 + 4 dot (-1),
+              1 dot 0 + 4 dot 3,
+              1 dot 2 + 4 dot 1
+            )
+            = mat(1, 3, 5; 1, -3, -1; -3, 12, 6)
+          )$
+        ]
+      ],
+      [#subquestion()[¿Existe $display(A dot B^t)$?]
+        #solution()[
+          Primero calculamos la traspuesta de $B$, que tiene dimensión $2 times 3$:
+
+          $display(B^t = mat(2, 0, 1; 1, -1, 4))$.
+
+          Ahora las dimensiones interiores son:
+          $display((2 times 3) dot (2 times 3))$.
+          Como $A$ tiene $3$ columnas y $B^t$ tiene $2$ filas, el número de columnas de $A$ no coincide con el número de filas de $B^t$.
+
+          Por tanto, $A dot B^t$ no existe.
+        ]
+      ],
     )
   ],
   [
