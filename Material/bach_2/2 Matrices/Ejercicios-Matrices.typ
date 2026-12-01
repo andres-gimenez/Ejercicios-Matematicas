@@ -196,6 +196,7 @@
       $display(2X = B - A)$.
 
       Calculamos $B-A$, restando las entradas situadas en la misma posición:
+
       $display(
         B - A
         = mat(7 - 3, 0 - (-2); 5 - 1, 10 - 4)
@@ -203,9 +204,11 @@
       )$.
 
       Multiplicamos por $1/2$ los dos miembros:
+
       $display(X = 1/2(B - A))$.
 
       Por tanto:
+
       $display(
         X
         = 1/2 mat(4, 2; 4, 6)
@@ -214,15 +217,18 @@
       )$.
 
       Comprobamos que la solución verifica la ecuación:
+
       $display(
         2X + A
         = 2 mat(2, 1; 2, 3) + mat(3, -2; 1, 4)
       )$.
 
       Multiplicamos $X$ por $2$:
+
       $display(2X = mat(4, 2; 4, 6))$.
 
       Sumamos $A$:
+
       $display(
         2X + A
         = mat(4, 2; 4, 6) + mat(3, -2; 1, 4)
@@ -242,6 +248,18 @@
         B= mat(5, &2, -&5; 3, &2, &8; 1, -&3, &5)
       $
 
+    ]
+    #solution()[
+      $display(
+        A dot B =
+        mat(3, -&2, 5; 1, &4, 5; 2, -&1, 3) dot
+        mat(5, &2, -&5; 3, &2, &8; 1, -&3, &5)
+        = mat(
+          14, -13, -6;
+          22, -5, 52;
+          10, -7, -3
+        )
+      )$
     ]
   ],
 
