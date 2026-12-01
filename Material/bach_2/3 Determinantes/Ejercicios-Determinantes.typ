@@ -196,9 +196,122 @@
       ],
       [
         #subquestion()[$display(mat(&1, -&k, &3, -&2; -&3, &6, -&9, &6; &k, -&4, &6, -&4))$]
+        #solution()[
+          Calculamos el rango haciendo operaciones por filas:
+
+          $display(
+            mat(&1, -&k, &3, -&2; -&3, &6, -&9, &6; &k, -&4, &6, -&4)
+            stretch(=)^(f_2 <- f_2 + 3 dot f_1 \ f_3 <- f_3 - k dot f_1)
+            mat(&1, -&k, &3, -&2; &0, &6-3k, &0, &0; &0, k^2-4, &6-3k, &-4+2k)
+          )$.
+
+          Factorizamos las entradas:
+          $display(6-3k = 3(2-k))$,
+          $display(k^2-4 = (k-2)(k+2))$,
+          $display(-4+2k = 2(k-2))$.
+
+          *Caso $k=2$:*
+
+          $display(mat(&1, -&2, &3, -&2; -&3, &6, -&9, &6; &2, -&4, &6, -&4))$
+
+          Observamos que
+          $display(f_2 = -3f_1)$ y $display(f_3 = 2f_1)$.
+          Por tanto, las tres filas son proporcionales y el rango es $1$:
+          $display("rango" = 1)$.
+
+          *Caso $k != 2$:*
+
+          Como $6-3k=3(2-k)!=0$, la segunda fila tiene un pivote.
+          Además, la tercera fila tiene un elemento distinto de cero en la tercera columna:
+          $display(6-3k=3(2-k)!=0)$.
+
+          Por tanto, la primera, segunda y tercera filas aportan tres pivotes independientes:
+          $display("rango" = 3)$.
+
+          En resumen:
+          $display(
+            cases(
+              reverse: #false,
+              "si " k=2 & "rango"(A) = 1,
+              "si " k!=2 & "rango"(A) = 3
+            )
+          )$
+
+          Como $A$ tiene tres filas, no puede tener rango mayor que $3$; además, nunca vale $2$.
+        ]
       ],
       [
         #subquestion()[$display(mat(&1, -&1, &0, &5; &0, &1, &1, &k; &1, &0, -&2, &3; &2, &0, -&3, &k))$]
+        #solution()[
+          Primero buscamos ceros mediante operaciones por filas:
+          $display(
+            mat(&1, -&1, &0, &5; &0, &1, &1, &k; &1, &0, -&2, &3; &2, &0, -&3, &k)
+            stretch(=)^(f_3 <- f_3-f_1 \ f_4 <- f_4-2f_1)
+            mat(&1, -&1, &0, &5; &0, &1, &1, &k; &0, &1, -&2, -&2; &0, &2, -&3, k-10)
+            stretch(=)^(f_3 <- f_3-f_2 \ f_4 <- f_4-2f_2)
+            mat(&1, -&1, &0, &5; &0, &1, &1, k; &0, &0, -&3, -&2-k; &0, &0, -&5, -&k-10)
+          )$.
+
+          Tenemos una columna pivote en las tres primeras posiciones.
+          Las columnas $1$ y $2$ contienen pivotes, y quedan por estudiar las columnas $3$ y $4$:
+          $display(
+            mat(-&3, -&2-k; -&5, -&k-10)
+          )$.
+
+          Esta submatriz será un pivote de orden $2$ cuando su determinante sea distinto de cero:
+          $display(
+            mat(delim: "|", -&3, -&2-k; -&5, -&k-10)
+            = (-3)(-k-10)-(-2-k)(-5)
+          )$.
+
+          Operamos:
+          $display(
+            (-3)(-k-10) = 3k+30
+          )$,
+          $display(
+            (-2-k)(-5) = 10+5k
+          )$.
+
+          Por tanto:
+          $display(
+            mat(delim: "|", -&3, -&2-k; -&5, -&k-10)
+            = (3k+30)-(10+5k)
+            = -2k+20
+            = -2(k-10)
+          )$.
+
+          *Caso $k != 10$:*
+
+          El menor $2 times 2$ es distinto de cero:
+          $display(-2(k-10)!=0)$.
+
+          Como ya hay cuatro columnas con pivote hasta el rango máximo, obtenemos:
+          $display("rango"(A)=4)$.
+
+          *Caso $k=10$:*
+
+          Sustituimos $k=10$ en la forma escalonada:
+          $display(
+            mat(&1, -&1, &0, &5; &0, &1, &1, 10; &0, &0, -&3, -&12; &0, &0, -&5, -&20)
+          )$.
+
+          Observamos que la cuarta fila es $5/3$ veces la tercera:
+          $display(f_4 = 5/3 f_3)$,
+          porque
+          $display((-5,-20)=5/3(-3,-12))$.
+
+          Por tanto, queda una fila nula al eliminar la dependiente:
+          $display("rango"(A)=3)$.
+
+          En resumen:
+          $display(
+            cases(
+              reverse: #false,
+              "si " k=10 & "rango"(A)=3,
+              "si " k!=10 & "rango"(A)=4
+            )
+          )$.
+        ]
       ],
     )
   ],
