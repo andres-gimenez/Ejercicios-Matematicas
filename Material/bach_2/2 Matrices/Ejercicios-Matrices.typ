@@ -188,6 +188,51 @@
         A = mat(3, -&2; 1, &4) #h(3cm)
         B = mat(7, &0; 5, 1&0)
       $]
+    #solution()[
+      Queremos despejar la matriz $X$:
+      $display(2X + A = B)$.
+
+      Restamos $A$ en los dos miembros:
+      $display(2X = B - A)$.
+
+      Calculamos $B-A$, restando las entradas situadas en la misma posición:
+      $display(
+        B - A
+        = mat(7 - 3, 0 - (-2); 5 - 1, 10 - 4)
+        = mat(4, 2; 4, 6)
+      )$.
+
+      Multiplicamos por $1/2$ los dos miembros:
+      $display(X = 1/2(B - A))$.
+
+      Por tanto:
+      $display(
+        X
+        = 1/2 mat(4, 2; 4, 6)
+        = mat(1/2 dot 4, 1/2 dot 2; 1/2 dot 4, 1/2 dot 6)
+        = mat(2, 1; 2, 3)
+      )$.
+
+      Comprobamos que la solución verifica la ecuación:
+      $display(
+        2X + A
+        = 2 mat(2, 1; 2, 3) + mat(3, -2; 1, 4)
+      )$.
+
+      Multiplicamos $X$ por $2$:
+      $display(2X = mat(4, 2; 4, 6))$.
+
+      Sumamos $A$:
+      $display(
+        2X + A
+        = mat(4, 2; 4, 6) + mat(3, -2; 1, 4)
+        = mat(7, 0; 5, 10)
+        = B
+      )$.
+
+      Así, la matriz buscada es
+      $display(X = mat(2, 1; 2, 3))$.
+    ]
   ],
   [
     #question()[Calcula $A dot B$, siendo:
