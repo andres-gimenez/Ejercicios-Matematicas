@@ -130,6 +130,8 @@ $ limits(integral) c f(x) dif x = c limits(integral) f(x) dif x $
   )
 ]
 
+#pagebreak()
+
 #align(center)[
   = Integración por partes
 ]
