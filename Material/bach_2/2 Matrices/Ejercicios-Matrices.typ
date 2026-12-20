@@ -41,12 +41,79 @@
       Calcula:
     ]
     #questions-columns(
-      [#subquestion()[$display(A + B =)$]],
-      [#subquestion()[$display(2A - 3B =)$]],
-      [#subquestion()[$display(A dot B =)$]],
-      [#subquestion()[$display(B dot A =)$]],
-      [#subquestion()[$display(A^t + B^t =)$]],
-      [#subquestion()[$display((A + B)^t =)$]],
+      [#subquestion()[$display(A + B =)$]
+        #solution()[
+
+          $display(
+            A + B
+            = mat(2, -&1; 3, &4) + mat(&1, 5; -&2, 0)
+            = mat(2 + 1, -1 + 5; 3 + (-2), 4 + 0)
+            = mat(3, 4; 1, 4)
+          )$
+        ]
+      ],
+      [#subquestion()[$display(2A - 3B =)$]
+        #solution()[
+          $display(
+            2A - 3B =
+            2 mat(2, -&1; 3, &4) - 3 mat(&1, 5; -&2, 0) =
+            mat(4, -&2; 6, &8) - mat(&3, 15; -&6, 0) =
+            = mat(4 - 3, -2 - 15; 6 - (-6), 8 - 0)
+            = mat(1, -17; 12, 8)
+          )$
+        ]
+      ],
+      [#subquestion()[$display(A dot B =)$]
+        #solution()[
+          $display(
+            A dot B =
+            mat(2, -&1; 3, &4) dot mat(&1, 5; -&2, 0)
+            = mat(
+              2 dot 1 + (-1) dot (-2),
+              2 dot 5 + (-1) dot 0;
+              3 dot 1 + 4 dot (-2),
+              3 dot 5 + 4 dot 0
+            )
+            = mat(4, 10; -5, 15)
+          )$.
+        ]
+      ],
+      [#subquestion()[$display(B dot A =)$]
+        #solution()[
+          $display(
+            B dot A
+            mat(&1, 5; -&2, 0) dot mat(2, -&1; 3, &4)
+            = mat(
+              1 dot 2 + 5 dot 3,
+              1 dot (-1) + 5 dot 4;
+              (-2) dot 2 + 0 dot 3,
+              (-2) dot (-1) + 0 dot 4
+            )
+            = mat(17, 19; -4, 2)
+          )$.
+        ]
+      ],
+      [#subquestion()[$display(A^t + B^t =)$]
+        #solution()[
+          $display(
+            A^t + B^t
+            = mat(2, 3; -1, 4) + mat(1, -2; 5, 0)
+            = mat(2 + 1, 3 + (-2); -1 + 5, 4 + 0)
+            = mat(3, 1; 4, 4)
+          )$
+        ]
+      ],
+      [#subquestion()[$display((A + B)^t =)$]
+        #solution()[
+          $display(
+            (A + B)^t =
+            (mat(2, -&1; 3, &4) + mat(&1, 5; -&2, 0))^t =
+            (mat(2, -&1; 3, &4) + mat(&1, 5; -&2, 0))^t =
+            mat(3, 4; 1, 4)^t =
+            mat(3, 1; 4, 4)
+          )$.
+        ]
+      ],
     )
   ],
   [
@@ -56,9 +123,59 @@
       Calcula:
     ]
     #questions-columns(
-      [#subquestion()[$display(A dot B =)$]],
-      [#subquestion()[¿Existe $display(B dot A)$?]],
-      [#subquestion()[¿Existe $display(A dot B^t)$?]],
+      [#subquestion()[$display(A dot B =)$]
+        #solution()[
+          Como $A$ es $2 times 3$ y $B$ es $3 times 2$, el producto existe y es $2 times 2$.
+
+          $display(
+            A dot B
+            = mat(&1, 0, &2; -&1, 3, &1) dot mat(2, &1; 0, -&1; 1, &4)
+            = mat(
+              1 dot 2 + 0 dot 0 + 2 dot 1,
+              1 dot 1 + 0 dot (-1) + 2 dot 4;
+              (-1) dot 2 + 3 dot 0 + 1 dot 1,
+              (-1) dot 1 + 3 dot (-1) + 1 dot 4
+            )
+            = mat(4, 9; -1, 0)
+          )$
+        ]
+      ],
+      [#subquestion()[¿Existe $display(B dot A)$?]
+        #solution()[
+          Sí existe. $B$ es $3 times 2$ y $A$ es $2 times 3$, por lo que el número de columnas de $B$ coincide con el número de filas de $A$.
+          El resultado tiene dimensión $3 times 3$:
+
+          $display(
+            B dot A =
+            mat(2, &1; 0, -&1; 1, &4) dot mat(&1, 0, &2; -&1, 3, &1)
+            = mat(
+              2 dot 1 + 1 dot (-1),
+              2 dot 0 + 1 dot 3,
+              2 dot 2 + 1 dot 1;
+              0 dot 1 + (-1) dot (-1),
+              0 dot 0 + (-1) dot 3,
+              0 dot 2 + (-1) dot 1;
+              1 dot 1 + 4 dot (-1),
+              1 dot 0 + 4 dot 3,
+              1 dot 2 + 4 dot 1
+            )
+            = mat(1, 3, 5; 1, -3, -1; -3, 12, 6)
+          )$
+        ]
+      ],
+      [#subquestion()[¿Existe $display(A dot B^t)$?]
+        #solution()[
+          Primero calculamos la traspuesta de $B$, que tiene dimensión $2 times 3$:
+
+          $display(B^t = mat(2, 0, 1; 1, -1, 4))$.
+
+          Ahora las dimensiones interiores son:
+          $display((2 times 3) dot (2 times 3))$.
+          Como $A$ tiene $3$ columnas y $B^t$ tiene $2$ filas, el número de columnas de $A$ no coincide con el número de filas de $B^t$.
+
+          Por tanto, $A dot B^t$ no existe.
+        ]
+      ],
     )
   ],
   [
@@ -71,6 +188,57 @@
         A = mat(3, -&2; 1, &4) #h(3cm)
         B = mat(7, &0; 5, 1&0)
       $]
+    #solution()[
+      Queremos despejar la matriz $X$:
+      $display(2X + A = B)$.
+
+      Restamos $A$ en los dos miembros:
+      $display(2X = B - A)$.
+
+      Calculamos $B-A$, restando las entradas situadas en la misma posición:
+
+      $display(
+        B - A
+        = mat(7 - 3, 0 - (-2); 5 - 1, 10 - 4)
+        = mat(4, 2; 4, 6)
+      )$.
+
+      Multiplicamos por $1/2$ los dos miembros:
+
+      $display(X = 1/2(B - A))$.
+
+      Por tanto:
+
+      $display(
+        X
+        = 1/2 mat(4, 2; 4, 6)
+        = mat(1/2 dot 4, 1/2 dot 2; 1/2 dot 4, 1/2 dot 6)
+        = mat(2, 1; 2, 3)
+      )$.
+
+      Comprobamos que la solución verifica la ecuación:
+
+      $display(
+        2X + A
+        = 2 mat(2, 1; 2, 3) + mat(3, -2; 1, 4)
+      )$.
+
+      Multiplicamos $X$ por $2$:
+
+      $display(2X = mat(4, 2; 4, 6))$.
+
+      Sumamos $A$:
+
+      $display(
+        2X + A
+        = mat(4, 2; 4, 6) + mat(3, -2; 1, 4)
+        = mat(7, 0; 5, 10)
+        = B
+      )$.
+
+      Así, la matriz buscada es
+      $display(X = mat(2, 1; 2, 3))$.
+    ]
   ],
   [
     #question()[Calcula $A dot B$, siendo:
@@ -80,6 +248,18 @@
         B= mat(5, &2, -&5; 3, &2, &8; 1, -&3, &5)
       $
 
+    ]
+    #solution()[
+      $display(
+        A dot B =
+        mat(3, -&2, 5; 1, &4, 5; 2, -&1, 3) dot
+        mat(5, &2, -&5; 3, &2, &8; 1, -&3, &5)
+        = mat(
+          14, -13, -6;
+          22, -5, 52;
+          10, -7, -3
+        )
+      )$
     ]
   ],
 
