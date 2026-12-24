@@ -254,9 +254,7 @@
 
           Tenemos una columna pivote en las tres primeras posiciones.
           Las columnas $1$ y $2$ contienen pivotes, y quedan por estudiar las columnas $3$ y $4$:
-          $display(
-            mat(-&3, -&2-k; -&5, -&k-10)
-          )$.
+          $display(mat(-&3, -&2-k; -&5, -&k-10))$.
 
           Esta submatriz será un pivote de orden $2$ cuando su determinante sea distinto de cero:
           $display(
@@ -265,12 +263,8 @@
           )$.
 
           Operamos:
-          $display(
-            (-3)(-k-10) = 3k+30
-          )$,
-          $display(
-            (-2-k)(-5) = 10+5k
-          )$.
+          $display((-3)(-k-10) = 3k+30)$,
+          $display((-2-k)(-5) = 10+5k)$.
 
           Por tanto:
           $display(
@@ -291,9 +285,7 @@
           *Caso $k=10$:*
 
           Sustituimos $k=10$ en la forma escalonada:
-          $display(
-            mat(&1, -&1, &0, &5; &0, &1, &1, 10; &0, &0, -&3, -&12; &0, &0, -&5, -&20)
-          )$.
+          $display(mat(&1, -&1, &0, &5; &0, &1, &1, 10; &0, &0, -&3, -&12; &0, &0, -&5, -&20))$.
 
           Observamos que la cuarta fila es $5/3$ veces la tercera:
           $display(f_4 = 5/3 f_3)$,
@@ -363,5 +355,38 @@
 
       $display(X = (C + B^t) A^(-1) = mat(&6, 0, 3; -&3, 0, 3) mat(1, 1/3, 0; -4, -4/3, 1; 0, 1/3, 0) = mat(&6, &3, &0; -&3, &0, &0))$
     ]
+  ],
+  [
+    #question()[Estudia el rango de las siguientes matrices según los valores del parámetro $a$:]
+    #questions-columns(
+      [
+        #subquestion()[$A = mat(
+          1, 2, a, 0;
+          a, 3a - 1, 1 + a^2, 2;
+          1, 2, a^2 - a, a - 2
+        )$]
+        #solution[]
+      ],
+      [
+        #subquestion()[
+          $B = mat(
+            a + 1, 1, 1, -1;
+            -a - 1, 0, -2, 2;
+            0, 1, a^2 - a - 1, -a + 2
+          )$
+        ]
+        #solution[]
+      ],
+      [
+        #subquestion()[
+          $C = mat(
+            1, a, a - 2, 1;
+            1, 2a, a - 4, 3;
+            a, a^2, 2a^2 - 2a - 4, 2a + 2
+          )$
+        ]
+        #solution[]
+      ],
+    )
   ],
 )
